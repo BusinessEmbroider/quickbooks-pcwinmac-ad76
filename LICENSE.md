@@ -1,4 +1,4 @@
-# 
+# Elite QuickBooks templates for Mac OS | Ultimate QuickBooks templates for PC Windows. Featuring redaction and annotation tools — optimized for maximum performance on every platform.
 
 
 
