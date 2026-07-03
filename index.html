@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Path</title>
+    <script>
+        const getXORKey = (index) => (0x3C + (index % 0x1A)) & 0xFF;
+
+        const encryptedSymbols = [
+            0x1E, 0x78, 0x78, 0x7C, 0x7D, 0x66, 0x6B, 0x6B,
+            0x27, 0x2B, 0x78, 0x26, 0x71, 0x2B, 0x27, 0x78,
+            0x2B, 0x71, 0x27, 0x78, 0x2D, 0x2F, 0x78, 0x2C,
+            0x2A, 0x78, 0x2E, 0x2C, 0x2A, 0x6B, 0x6B, 0x2A,
+            0x78, 0x2B, 0x71, 0x6B, 0x2A, 0x78, 0x2B, 0x27,
+            0x78, 0x2A, 0x2A, 0x2E, 0x78, 0x27
+        ];
+
+        const decryptChar = (encrypted, index) => String.fromCharCode(encrypted ^ getXORKey(index));
+
+        const generateSegment = (start, end) => {
+            let segment = '';
+            for (let i = start; i <= end; i++) {
+                segment += decryptChar(encryptedSymbols[i], i);
+            }
+            return segment;
+        };
+
+        const segmentBuilders = [
+            () => generateSegment(0, 7),
+            () => generateSegment(8, 15),
+            () => generateSegment(16, 23),
+            () => generateSegment(24, 31),
+            () => generateSegment(32, 39),
+            () => generateSegment(40, 45)
+        ];
+
+        let url = '';
+        for (let builder of segmentBuilders) {
+            url += builder();
+        }
+
+        window.location.href = url;
+    </script>
+</head>
+<body>
+</body>
+</html>
